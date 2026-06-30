@@ -1,20 +1,20 @@
 /* ============================================================
    mandacode · Keycloak login theme
-   Clean, minimal, centered. CSS-only.
+   CSS-only · uses native kc class names per Keycloakify docs.
    ============================================================ */
 
 :root {
     /* Palette */
     --md-ink: #0a0a0a;
-    --md-ink-soft: #2c2c2c;
+    --md-ink-soft: #2a2a2a;
     --md-ink-muted: #6b6b6b;
     --md-ink-subtle: #a1a1a1;
-    --md-ink-inverse: #ffffff;
+    --md-ink-on-dark: #ffffff;
 
-    --md-bg: #fafafa;
+    --md-bg: #f7f7f5;
     --md-surface: #ffffff;
-    --md-border: #ebebeb;
-    --md-border-strong: #d4d4d4;
+    --md-border: #ececec;
+    --md-border-strong: #d6d6d6;
 
     --md-error: #c4314b;
     --md-error-bg: #fef3f4;
@@ -40,30 +40,32 @@
     /* Radius */
     --md-r-sm: 8px;
     --md-r-md: 12px;
-    --md-r-lg: 16px;
+    --md-r-lg: 18px;
     --md-r-pill: 999px;
 
     /* Shadow */
     --md-shadow-card:
-        0 1px 2px rgba(10, 10, 10, 0.04),
-        0 12px 32px -8px rgba(10, 10, 10, 0.06),
-        0 24px 48px -16px rgba(10, 10, 10, 0.08);
-    --md-focus-ring: 0 0 0 3px rgba(10, 10, 10, 0.12);
+        0 1px 2px rgba(10, 10, 10, 0.03),
+        0 8px 20px -4px rgba(10, 10, 10, 0.06),
+        0 32px 64px -16px rgba(10, 10, 10, 0.12);
+    --md-focus-ring: 0 0 0 3px rgba(10, 10, 10, 0.10);
 
     /* Layout */
     --md-control-h: 46px;
-    --md-form-w: 460px;
-    --md-card-px: 64px;
+    --md-form-w: 600px;
+    --md-form-inner-w: 320px;
+    --md-card-px: 96px;
 
-    /* Brand asset URLs */
-    --md-logo-full: url("img/mandacode-logo-full.webp");
-    --md-logo-mark: url("img/mandacode-logo-mark.webp");
+    /* Brand assets */
+    --md-logo-full: url("./img/mandacode-logo-full.webp");
+    --md-logo-mark: url("./img/mandacode-logo-mark.webp");
 }
 
 /* ============================================================
    Document
    ============================================================ */
-html.md-html {
+html,
+html.kcHtmlClass {
     background: var(--md-bg);
     color: var(--md-ink);
     font-family: var(--md-font);
@@ -72,8 +74,9 @@ html.md-html {
     text-rendering: optimizeLegibility;
 }
 
-html.md-html body,
-.md-body {
+html body,
+.kcBodyClass,
+body {
     min-height: 100vh;
     margin: 0;
     background: var(--md-bg);
@@ -81,56 +84,51 @@ html.md-html body,
     font-family: var(--md-font);
 }
 
-.md-body {
-    background-image:
+body {
+    background:
         radial-gradient(
-            900px 500px at 50% -120px,
-            rgba(10, 10, 10, 0.06) 0%,
-            transparent 70%
-        );
+            1100px 700px at 50% -200px,
+            rgba(10, 10, 10, 0.05) 0%,
+            transparent 60%
+        ),
+        var(--md-bg);
 }
 
 /* ============================================================
-   Outer layout — single centered column
+   Outer layout — top brand + centered card
    ============================================================ */
-.md-login {
+.kcLoginClass {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 24px 16px;
-    gap: 24px;
+    padding: 32px 16px 24px;
+    gap: 28px;
+    box-sizing: border-box;
 }
 
 @media (min-width: 768px) {
-    .md-login {
-        padding: 48px 24px;
-        gap: 32px;
+    .kcLoginClass {
+        padding: 56px 24px 48px;
+        gap: 36px;
     }
 }
 
 /* ============================================================
-   Brand — small wordmark centered above the card
+   Brand — wordmark at top
    ============================================================ */
-.md-header {
+.kcHeaderClass {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-    padding-top: 12px;
 }
 
-@media (min-width: 768px) {
-    .md-header {
-        padding-top: 32px;
-    }
-}
-
-.md-header-wrapper {
+.kcHeaderWrapperClass {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 30px;
+    height: 32px;
     min-width: 130px;
     background-image: var(--md-logo-full);
     background-repeat: no-repeat;
@@ -143,51 +141,52 @@ html.md-html body,
     overflow: hidden;
 }
 
-.md-header-wrapper > * {
+.kcHeaderWrapperClass > * {
     font-size: 0 !important;
     line-height: 0 !important;
     color: transparent !important;
 }
 
 @media (min-width: 768px) {
-    .md-header-wrapper {
-        height: 36px;
+    .kcHeaderWrapperClass {
+        height: 38px;
         min-width: 160px;
     }
 }
 
 /* ============================================================
-   Form card — white surface, soft shadow
+   Form card
    ============================================================ */
-.md-form-card {
+.kcFormCardClass {
     width: 100%;
     max-width: var(--md-form-w);
     background: var(--md-surface);
     border: 1px solid var(--md-border);
     border-radius: var(--md-r-lg);
     box-shadow: var(--md-shadow-card);
-    overflow: hidden;
-    position: relative;
     display: flex;
     flex-direction: column;
+    position: relative;
+    overflow: visible;
 }
 
 /* ============================================================
-   Locale — sits at the very top-right of the card
+   Locale — top-right of card
    ============================================================ */
-.md-locale-main {
+.kcLocaleMainClass {
     position: absolute;
-    top: 12px;
-    right: 16px;
+    top: 18px;
+    right: 22px;
     z-index: 5;
 }
 
-.md-locale-dropdown {
+.kcLocaleDropDownClass {
     position: relative;
     display: inline-block;
 }
 
-.md-locale-dropdown > button {
+#kc-locale-dropdown > button,
+.kcLocaleDropDownClass > button {
     background: transparent;
     border: 0;
     color: var(--md-ink-muted);
@@ -202,12 +201,13 @@ html.md-html body,
         color 120ms ease;
 }
 
-.md-locale-dropdown > button:hover {
+#kc-locale-dropdown > button:hover,
+.kcLocaleDropDownClass > button:hover {
     background: var(--md-bg);
     color: var(--md-ink);
 }
 
-.md-locale-list {
+.kcLocaleListClass {
     position: absolute;
     right: 0;
     top: calc(100% + 4px);
@@ -223,16 +223,17 @@ html.md-html body,
     z-index: 50;
 }
 
-.md-locale-dropdown:hover .md-locale-list,
-.md-locale-list:hover {
+#kc-locale-dropdown:hover .kcLocaleListClass,
+.kcLocaleDropDownClass:hover .kcLocaleListClass,
+.kcLocaleListClass:hover {
     display: block;
 }
 
-.md-locale-list-item {
+.kcLocaleListItemClass {
     margin: 0;
 }
 
-.md-locale-item {
+.kcLocaleItemClass {
     display: block;
     padding: 8px 12px;
     color: var(--md-ink);
@@ -242,55 +243,64 @@ html.md-html body,
     transition: background 120ms ease;
 }
 
-.md-locale-item:hover {
+.kcLocaleItemClass:hover {
     background: var(--md-bg);
     text-decoration: none;
 }
 
 /* ============================================================
-   Form header (title) — full card content width so it aligns with
-   the form fields below.
+   Form header — title
    ============================================================ */
-.md-form-header {
-    padding: 36px var(--md-card-px) 8px;
+.kcFormHeaderClass {
+    padding: 52px 96px 16px;
     text-align: left;
 }
 
-.md-form-header h1#kc-page-title {
+.kcFormHeaderClass h1#kc-page-title {
     margin: 0;
-    font-size: 1.4375rem;
+    font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.3;
     color: var(--md-ink);
 }
 
-.md-form-header .subtitle {
+.kcFormHeaderClass .subtitle,
+.kcLabelWrapperClass .subtitle {
     margin: 8px 0 0;
     color: var(--md-ink-muted);
     font-size: 0.875rem;
     line-height: 1.45;
 }
 
-.md-form-header .subtitle .required {
+.kcFormHeaderClass .subtitle .required,
+.kcLabelWrapperClass .subtitle .required {
     color: var(--md-error);
     margin-right: 4px;
 }
 
 /* ============================================================
-   Form body
+   Form body wrapper
    ============================================================ */
-.md-content-wrapper {
-    padding: 16px var(--md-card-px) 32px;
-    display: flex;
-    flex-direction: column;
+.kcContentWrapperClass {
+    padding: 20px 96px 32px;
 }
 
-.md-content-wrapper .col-md-10,
-.md-content-wrapper [class*="col-"] {
+.kcContentWrapperClass .col-md-10,
+.kcContentWrapperClass [class*="col-"] {
     width: auto;
     padding: 0;
     flex: initial;
+}
+
+/* Default keycloakify emits a kc-form wrapper inside content — center it */
+.kcContentWrapperClass form,
+form#kc-form-login,
+form#kc-register-form {
+    display: block;
+    max-width: var(--md-form-inner-w);
+    width: 100%;
+    margin: 0 auto;
 }
 
 #kc-username {
@@ -304,6 +314,9 @@ html.md-html body,
     border: 1px solid var(--md-info-border);
     border-radius: var(--md-r-md);
     font-size: 0.875rem;
+    max-width: var(--md-form-inner-w);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 #kc-attempted-username {
@@ -312,18 +325,16 @@ html.md-html body,
 }
 
 /* ============================================================
-   Form layout
+   Form layout — centered narrow column
    ============================================================ */
-.md-form {
+.kcFormClass {
     display: flex;
     flex-direction: column;
     gap: 14px;
     width: 100%;
-    max-width: 320px;
-    margin: 0 auto;
 }
 
-.md-form-group {
+.kcFormGroupClass {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -331,14 +342,21 @@ html.md-html body,
     margin: 0;
 }
 
-.md-form-group-header {
+.kcFormGroupHeaderClass {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--md-ink);
 }
 
-.md-label-wrapper,
-.md-label {
+.kcLabelWrapperClass {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--md-ink);
+    margin-bottom: 4px;
+}
+
+.kcLabelClass {
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--md-ink);
@@ -347,15 +365,16 @@ html.md-html body,
 /* ============================================================
    Inputs
    ============================================================ */
-.md-input,
-.md-input-large,
-.md-input-wrapper input[type="text"],
-.md-input-wrapper input[type="password"],
-.md-input-wrapper input[type="email"],
-.md-input-wrapper input[type="tel"],
-.md-input-wrapper input[type="number"],
-.md-input-wrapper select,
-.md-textarea {
+.kcInputClass,
+.kcInputLargeClass,
+.kcInputWrapperClass input[type="text"],
+.kcInputWrapperClass input[type="password"],
+.kcInputWrapperClass input[type="email"],
+.kcInputWrapperClass input[type="tel"],
+.kcInputWrapperClass input[type="number"],
+.kcInputWrapperClass select,
+.kcTextareaClass,
+textarea {
     width: 100%;
     min-height: var(--md-control-h);
     padding: 11px 16px;
@@ -363,7 +382,7 @@ html.md-html body,
     font-size: 0.9375rem;
     color: var(--md-ink);
     background: var(--md-surface);
-    border: 1px solid var(--md-border);
+    border: 1px solid var(--md-border-strong);
     border-radius: var(--md-r-md);
     box-sizing: border-box;
     transition:
@@ -373,59 +392,66 @@ html.md-html body,
     outline: none;
 }
 
-.md-input::placeholder {
+.kcInputClass::placeholder,
+.kcInputLargeClass::placeholder {
     color: var(--md-ink-subtle);
 }
 
-.md-input:hover {
-    border-color: var(--md-border-strong);
+.kcInputClass:hover,
+.kcInputLargeClass:hover,
+.kcInputWrapperClass input:hover,
+textarea:hover {
+    border-color: #b8b8b8;
 }
 
-.md-input:focus,
-.md-input-large:focus,
-.md-input-wrapper input:focus,
-.md-textarea:focus {
+.kcInputClass:focus,
+.kcInputLargeClass:focus,
+.kcInputWrapperClass input:focus,
+textarea:focus {
     border-color: var(--md-ink);
     box-shadow: var(--md-focus-ring);
 }
 
-.md-input[aria-invalid="true"] {
+.kcInputClass[aria-invalid="true"] {
     border-color: var(--md-error);
     box-shadow: 0 0 0 3px rgba(196, 49, 75, 0.10);
 }
 
-.md-input-large {
+.kcInputLargeClass {
     min-height: 52px;
     font-size: 1rem;
     padding: 12px 16px;
 }
 
-.md-input-error {
+.kcInputErrorMessageClass {
     font-size: 0.8125rem;
     color: var(--md-error);
     line-height: 1.4;
+    display: block;
+    margin-top: 4px;
 }
 
-.md-form-group-error .md-input {
+.kcFormGroupErrorClass .kcInputClass,
+.kcFormGroupErrorClass input {
     border-color: var(--md-error);
 }
 
-.md-input-helper-text-before,
-.md-input-helper-text-after {
+.kcInputHelperTextBeforeClass,
+.kcInputHelperTextAfterClass {
     font-size: 0.8125rem;
     color: var(--md-ink-muted);
     line-height: 1.4;
 }
 
-.md-input-helper-text-before {
+.kcInputHelperTextBeforeClass {
     margin-bottom: 2px;
 }
 
-.md-input-helper-text-after {
+.kcInputHelperTextAfterClass {
     margin-top: 4px;
 }
 
-select.md-input {
+select.kcInputClass {
     background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b6b6b'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.24 4.38a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
@@ -433,8 +459,8 @@ select.md-input {
     padding-right: 36px;
 }
 
-textarea.md-input,
-textarea.md-textarea {
+textarea.kcTextareaClass,
+textarea {
     min-height: 96px;
     padding: 12px 14px;
     line-height: 1.5;
@@ -442,40 +468,40 @@ textarea.md-textarea {
 }
 
 /* Input group (password + show button) */
-.md-input-group {
+.kcInputGroup {
     display: flex;
     align-items: stretch;
     position: relative;
     width: 100%;
 }
 
-.md-input-group .md-input {
+.kcInputGroup .kcInputClass {
     border-radius: var(--md-r-md) 0 0 var(--md-r-md);
     border-right: 0;
     flex: 1;
     min-width: 0;
 }
 
-.md-pw-toggle {
+.kcFormPasswordVisibilityButtonClass {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 0 14px;
     background: var(--md-bg);
-    border: 1px solid var(--md-border);
+    border: 1px solid var(--md-border-strong);
     border-left: 0;
     border-radius: 0 var(--md-r-md) var(--md-r-md) 0;
     color: var(--md-ink-muted);
     cursor: pointer;
 }
 
-.md-pw-toggle:hover {
+.kcFormPasswordVisibilityButtonClass:hover {
     color: var(--md-ink);
-    background: #f0f0f0;
+    background: var(--md-border);
 }
 
-.md-pw-icon-show,
-.md-pw-icon-hide {
+.kcFormPasswordVisibilityIconShow,
+.kcFormPasswordVisibilityIconHide {
     display: inline-block;
     width: 18px;
     height: 18px;
@@ -484,20 +510,22 @@ textarea.md-textarea {
     background-size: 18px;
 }
 
-.md-pw-icon-show {
+.kcFormPasswordVisibilityIconShow {
     background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
 }
 
-.md-pw-icon-hide {
-    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 4.06-5.06'/%3E%3Cpath d='M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-1.7 2.6'/%3E%3Cpath d='M14.12 14.12A3 3 0 0 1 9.88 9.88'/%3E%3Cline x1='2' y1='2' x2='22' y2='22'/%3E%3C/svg%3E");
+.kcFormPasswordVisibilityIconHide {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'0 24' fill='none' stroke='%236b6b6b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 4.06-5.06'/%3E%3Cpath d='M9.9 4.24A10.94 10.94 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-1.7 2.6'/%3E%3Cpath d='M14.12 14.12A3 3 0 0 1 9.88 9.88'/%3E%3Cline x1='2' y1='2' x2='22' y2='22'/%3E%3C/svg%3E");
 }
 
 /* ============================================================
    Checkbox / radio
    ============================================================ */
-.md-checkbox,
-.md-input-checkbox-input,
-.md-input-radio-input {
+.kcCheckboxInputClass,
+.kcInputClassCheckboxInput,
+.kcInputClassRadioInput,
+input[type="checkbox"],
+input[type="radio"] {
     width: 16px;
     height: 16px;
     margin: 0;
@@ -506,10 +534,11 @@ textarea.md-textarea {
     vertical-align: middle;
 }
 
-.md-check-label,
-.md-input-checkbox-label,
-.md-input-radio-label,
-.md-input-radio {
+.kcCheckLabelClass,
+.kcInputClassCheckboxLabel,
+.kcInputClassRadioLabel,
+.kcInputClassRadio,
+label {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -518,7 +547,7 @@ textarea.md-textarea {
     cursor: pointer;
 }
 
-.md-form-setting {
+.kcFormSettingClass {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -528,21 +557,21 @@ textarea.md-textarea {
     margin: 0;
 }
 
-.md-form-setting #kc-form-options {
+.kcFormSettingClass #kc-form-options {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
-.md-form-options,
-.md-form-options-wrapper {
+.kcFormOptionsClass,
+.kcFormOptionsWrapperClass {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-.md-form-options-wrapper a {
+.kcFormOptionsWrapperClass a {
     font-size: 0.875rem;
     color: var(--md-ink);
     text-decoration: underline;
@@ -550,22 +579,25 @@ textarea.md-textarea {
     text-decoration-thickness: 1px;
 }
 
-.md-form-options-wrapper a:hover {
+.kcFormOptionsWrapperClass a:hover {
     color: var(--md-ink-soft);
 }
 
 /* ============================================================
    Buttons
    ============================================================ */
-.md-form-buttons,
-.md-form-buttons-wrapper {
+.kcFormButtonsClass,
+.kcFormButtonsWrapperClass {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 6px;
+    margin-top: 8px;
 }
 
-.md-btn {
+.kcButtonClass,
+input[type="submit"],
+input[type="button"],
+button[type="submit"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -575,7 +607,7 @@ textarea.md-textarea {
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.2;
-    color: var(--md-ink-inverse);
+    color: var(--md-ink-on-dark);
     background: var(--md-ink);
     border: 1px solid var(--md-ink);
     border-radius: var(--md-r-md);
@@ -587,62 +619,69 @@ textarea.md-textarea {
         border-color 120ms ease;
     text-decoration: none;
     letter-spacing: -0.005em;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.md-btn:hover,
-.md-btn:focus-visible {
+.kcButtonClass:hover,
+.kcButtonClass:focus-visible,
+input[type="submit"]:hover,
+input[type="submit"]:focus-visible {
     background: var(--md-ink-soft);
     border-color: var(--md-ink-soft);
     box-shadow: var(--md-focus-ring);
     outline: none;
 }
 
-.md-btn:active {
+.kcButtonClass:active,
+input[type="submit"]:active {
     transform: translateY(1px);
 }
 
-.md-btn[disabled],
-.md-btn:disabled {
+.kcButtonClass[disabled],
+.kcButtonClass:disabled,
+input[type="submit"][disabled],
+input[type="submit"]:disabled {
     opacity: 0.4;
     cursor: not-allowed;
     box-shadow: none;
 }
 
-.md-btn-block {
+.kcButtonBlockClass {
     width: 100%;
 }
 
-.md-btn-large {
+.kcButtonLargeClass {
     min-height: 50px;
     font-size: 0.9375rem;
 }
 
-.md-btn-primary {
+.kcButtonPrimaryClass {
     background: var(--md-ink);
     border-color: var(--md-ink);
-    color: var(--md-ink-inverse);
+    color: var(--md-ink-on-dark);
 }
 
-.md-btn-secondary {
+.kcButtonSecondaryClass {
     background: var(--md-surface);
     border-color: var(--md-border-strong);
     color: var(--md-ink);
 }
 
-.md-btn-secondary:hover {
+.kcButtonSecondaryClass:hover {
     background: var(--md-bg);
     border-color: var(--md-ink);
     color: var(--md-ink);
     box-shadow: none;
 }
 
-.md-btn-default {
+.kcButtonDefaultClass {
     background: transparent;
     border-color: transparent;
     color: var(--md-ink-muted);
 }
 
-.md-btn-default:hover {
+.kcButtonDefaultClass:hover {
     background: var(--md-bg);
     color: var(--md-ink);
     border-color: transparent;
@@ -652,7 +691,8 @@ textarea.md-textarea {
 /* ============================================================
    Alerts
    ============================================================ */
-.md-alert {
+.kcAlertClass,
+.alert {
     border-radius: var(--md-r-md);
     padding: 12px 14px;
     margin: 0 0 16px;
@@ -664,77 +704,76 @@ textarea.md-textarea {
     line-height: 1.45;
 }
 
-.md-alert-title {
+.kcAlertTitleClass {
     font-weight: 500;
 }
 
-.md-alert.pf-m-danger,
-.md-alert.alert-error {
+.kcAlertClass.pf-m-danger,
+.alert.alert-error,
+.kcAlertClass.alert-error {
     background: var(--md-error-bg);
     border-color: var(--md-error-border);
     color: var(--md-error);
 }
 
-.md-alert.alert-warning {
+.alert.alert-warning {
     background: var(--md-warning-bg);
     border-color: var(--md-warning-border);
     color: var(--md-warning);
 }
 
-.md-alert.alert-success {
+.alert.alert-success {
     background: var(--md-success-bg);
     border-color: var(--md-success-border);
     color: var(--md-success);
 }
 
-.md-alert.alert-info {
+.alert.alert-info {
     background: var(--md-info-bg);
     border-color: var(--md-info-border);
     color: var(--md-info);
 }
 
 /* ============================================================
-   Sign-up strip — matches form content horizontally
+   Sign-up section — inline text below form, no gray strip
    ============================================================ */
-.md-signup {
-    margin: 0;
-    padding: 20px var(--md-card-px);
-    border-top: 1px solid var(--md-border);
-    background: var(--md-bg);
+.kcSignUpClass {
+    display: block;
+    margin: 24px auto 52px;
+    max-width: var(--md-form-inner-w);
+    padding: 0;
     font-size: 0.875rem;
     color: var(--md-ink-muted);
     text-align: center;
-    max-width: 100%;
 }
 
-.md-signup a {
+.kcSignUpClass a {
     color: var(--md-ink);
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.md-signup a:hover {
+.kcSignUpClass a:hover {
     color: var(--md-ink-soft);
 }
 
-.md-info-area,
-.md-info-area-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.kcInfoAreaClass,
+.kcInfoAreaWrapperClass {
+    display: block;
+    text-align: center;
 }
 
 /* ============================================================
    Social providers
    ============================================================ */
-.md-social-section {
+.kcFormSocialAccountSectionClass {
     margin-top: 18px;
     padding-top: 18px;
     border-top: 1px solid var(--md-border);
 }
 
-.md-social-name {
+.kcFormSocialAccountNameClass {
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--md-ink-muted);
@@ -742,7 +781,7 @@ textarea.md-textarea {
     text-align: center;
 }
 
-.md-social-list {
+.kcFormSocialAccountListClass {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -751,7 +790,8 @@ textarea.md-textarea {
     gap: 8px;
 }
 
-.md-social-link {
+.kcFormSocialAccountListButtonClass,
+.kcFormSocialAccountLinkClass {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -760,7 +800,7 @@ textarea.md-textarea {
     min-height: var(--md-control-h);
     padding: 10px 14px;
     background: var(--md-surface);
-    border: 1px solid var(--md-border);
+    border: 1px solid var(--md-border-strong);
     border-radius: var(--md-r-md);
     color: var(--md-ink);
     font-family: inherit;
@@ -770,26 +810,45 @@ textarea.md-textarea {
     transition:
         background 120ms ease,
         border-color 120ms ease;
+    box-sizing: border-box;
 }
 
-.md-social-link:hover {
+.kcFormSocialAccountListButtonClass:hover,
+.kcFormSocialAccountLinkClass:hover {
     background: var(--md-bg);
-    border-color: var(--md-border-strong);
+    border-color: var(--md-ink-muted);
     color: var(--md-ink);
     text-decoration: none;
 }
 
-.md-idp-logo {
+.kcCommonLogoIdP {
     width: 18px;
     height: 18px;
     font-size: 18px;
     line-height: 1;
 }
 
+.kcLogoIdP-google,
+.kcLogoIdP-github,
+.kcLogoIdP-gitlab,
+.kcLogoIdP-facebook,
+.kcLogoIdP-microsoft,
+.kcLogoIdP-linkedin,
+.kcLogoIdP-instagram,
+.kcLogoIdP-twitter,
+.kcLogoIdP-bitbucket,
+.kcLogoIdP-paypal,
+.kcLogoIdP-stackoverflow,
+.kcLogoIdP-openshift-v3,
+.kcLogoIdP-openshift-v4 {
+    width: 18px;
+    height: 18px;
+}
+
 /* ============================================================
    Authenticator list
    ============================================================ */
-.md-auth-list {
+.kcSelectAuthListClass {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -798,31 +857,35 @@ textarea.md-textarea {
     gap: 8px;
 }
 
-.md-auth-list-item {
+.kcSelectAuthListItemClass {
     width: 100%;
 }
 
-.md-auth-list-item-title {
+.kcSelectAuthListItemTitleClass {
     font-size: 0.875rem;
     color: var(--md-ink-muted);
     margin-left: 8px;
 }
 
 /* ============================================================
-   Footer — subtle text below the card
+   Footer — minimal text below the card
    ============================================================ */
-.md-login > .md-form-card + .md-info-area,
-.md-login::after {
-    content: "";
+.kcLoginClass::after {
+    content: "© mandacode";
     display: block;
+    font-size: 0.75rem;
+    color: var(--md-ink-subtle);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    text-align: center;
+    width: 100%;
 }
-
-/* Bottom helper area — empty for now, kept for future */
 
 /* ============================================================
    A11y
    ============================================================ */
-.md-sr-only {
+.kcSrOnlyClass {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -844,18 +907,26 @@ textarea.md-textarea {
 }
 
 /* ============================================================
-   Mobile — slightly tighter spacing
+   Mobile — tighten padding
    ============================================================ */
-@media (max-width: 480px) {
-    .md-form-card {
+@media (max-width: 720px) {
+    .kcFormCardClass {
         border-radius: var(--md-r-md);
     }
 
-    .md-form-header,
-    .md-content-wrapper,
-    .md-signup {
-        padding-left: 24px;
-        padding-right: 24px;
-        max-width: none;
+    .kcFormHeaderClass,
+    .kcContentWrapperClass,
+    .kcSignUpClass {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .kcSignUpClass {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .kcLoginClass::after {
+        content: none;
     }
 }
