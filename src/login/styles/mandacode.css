@@ -1,28 +1,20 @@
 /* ============================================================
    mandacode · Keycloak login theme
-   Light theme · CSS-only · overrides keycloakify defaults
+   Clean, minimal, centered. CSS-only.
    ============================================================ */
 
 :root {
-    /* Palette — monochrome ink with blue accent */
+    /* Palette */
     --md-ink: #0a0a0a;
-    --md-ink-soft: #2a2a2a;
+    --md-ink-soft: #2c2c2c;
     --md-ink-muted: #6b6b6b;
-    --md-ink-subtle: #9b9b9b;
-    --md-ink-on-dark: #ffffff;
-    --md-ink-on-dark-muted: rgba(255, 255, 255, 0.6);
+    --md-ink-subtle: #a1a1a1;
+    --md-ink-inverse: #ffffff;
 
-    --md-bg: #ffffff;
-    --md-bg-soft: #f5f5f4;
-    --md-bg-warm: #f6f5f3;
+    --md-bg: #fafafa;
     --md-surface: #ffffff;
-    --md-surface-elevated: #ffffff;
-    --md-border: #e8e6e1;
-    --md-border-strong: #d4d1cb;
-
-    --md-accent: #0a0a0a;
-    --md-accent-soft: #2a2a2a;
-    --md-link: #0a0a0a;
+    --md-border: #ebebeb;
+    --md-border-strong: #d4d4d4;
 
     --md-error: #c4314b;
     --md-error-bg: #fef3f4;
@@ -43,38 +35,32 @@
     /* Typography */
     --md-font:
         "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-        "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans",
-        sans-serif;
-    --md-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", system-ui, sans-serif;
 
-    /* Spacing / Radius / Elevation */
-    --md-r-xs: 4px;
+    /* Radius */
     --md-r-sm: 8px;
     --md-r-md: 12px;
     --md-r-lg: 16px;
     --md-r-pill: 999px;
 
-    --md-shadow-xs: 0 1px 2px rgba(10, 10, 10, 0.04);
-    --md-shadow-sm:
-        0 1px 2px rgba(10, 10, 10, 0.04), 0 1px 1px rgba(10, 10, 10, 0.03);
-    --md-shadow-md:
-        0 2px 8px rgba(10, 10, 10, 0.04),
-        0 16px 32px -8px rgba(10, 10, 10, 0.08);
-    --md-focus-ring: 0 0 0 3px rgba(10, 10, 10, 0.10);
+    /* Shadow */
+    --md-shadow-card:
+        0 1px 2px rgba(10, 10, 10, 0.04),
+        0 12px 32px -8px rgba(10, 10, 10, 0.06),
+        0 24px 48px -16px rgba(10, 10, 10, 0.08);
+    --md-focus-ring: 0 0 0 3px rgba(10, 10, 10, 0.12);
 
     /* Layout */
     --md-control-h: 46px;
-    --md-form-w: 408px;
+    --md-form-w: 420px;
 
     /* Brand asset URLs */
     --md-logo-full: url("img/mandacode-logo-full.webp");
     --md-logo-mark: url("img/mandacode-logo-mark.webp");
-    --md-logo-mark-inverse: url("img/mandacode-logo-mark.webp"); /* the asset is monochrome; white side comes from parent bg */
 }
 
 /* ============================================================
-   Document — html, body, .login-pf base reset
+   Document
    ============================================================ */
 html.md-html {
     background: var(--md-bg);
@@ -83,79 +69,59 @@ html.md-html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    font-feature-settings: "ss01", "cv11", "calt";
 }
 
 html.md-html body,
 .md-body {
     min-height: 100vh;
-    font-family: var(--md-font);
-    color: var(--md-ink);
-    background: var(--md-bg);
     margin: 0;
+    background: var(--md-bg);
+    color: var(--md-ink);
+    font-family: var(--md-font);
 }
 
 .md-body {
-    overflow-x: hidden;
+    background-image:
+        radial-gradient(
+            900px 500px at 50% -120px,
+            rgba(10, 10, 10, 0.06) 0%,
+            transparent 70%
+        );
 }
 
 /* ============================================================
-   Outer layout — split on desktop, stacked on mobile
+   Outer layout — single centered column
    ============================================================ */
 .md-login {
     min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    gap: 24px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .md-login {
-        grid-template-columns: 1.05fr 0.95fr;
-        grid-template-rows: 1fr;
-        min-height: 100vh;
-        height: 100vh;
+        padding: 48px 24px;
+        gap: 32px;
     }
 }
 
 /* ============================================================
-   Left brand panel — dark surface with mandacode identity
+   Brand — small wordmark centered above the card
    ============================================================ */
 .md-header {
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 28px 32px;
-    background: var(--md-ink);
-    color: var(--md-ink-on-dark);
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
+    align-items: center;
+    width: 100%;
+    padding-top: 12px;
 }
 
-/* Decorative mandacode mark watermark — visible only on dark panel */
-.md-header::before {
-    content: "";
-    position: absolute;
-    width: 580px;
-    height: 580px;
-    right: -120px;
-    bottom: -180px;
-    background-image: var(--md-logo-mark-inverse);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    opacity: 0.08;
-    z-index: -1;
-    pointer-events: none;
-    filter: invert(1);
-}
-
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .md-header {
-        align-items: stretch;
-        justify-content: flex-start;
-        padding: 56px 64px 56px;
+        padding-top: 32px;
     }
 }
 
@@ -163,8 +129,8 @@ html.md-html body,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 40px;
-    min-width: 160px;
+    height: 30px;
+    min-width: 130px;
     background-image: var(--md-logo-full);
     background-repeat: no-repeat;
     background-position: center;
@@ -174,105 +140,43 @@ html.md-html body,
     color: transparent;
     text-indent: -9999px;
     overflow: hidden;
-    filter: invert(1);
 }
 
-/* Hide any text realm content emitted inside the wrapper */
 .md-header-wrapper > * {
     font-size: 0 !important;
     line-height: 0 !important;
     color: transparent !important;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .md-header-wrapper {
-        height: 64px;
-        min-width: 280px;
-    }
-}
-
-/* Brand tagline (rendered via CSS pseudo because the realm text is realm-controlled) */
-.md-header::after {
-    content: "Sign in to continue your work";
-    position: absolute;
-    left: 64px;
-    bottom: 56px;
-    color: var(--md-ink-on-dark-muted);
-    font-size: 0.9375rem;
-    letter-spacing: -0.005em;
-    max-width: 360px;
-}
-
-@media (max-width: 1023px) {
-    .md-header::after {
-        content: none;
+        height: 36px;
+        min-width: 160px;
     }
 }
 
 /* ============================================================
-   Right form panel — white surface with the form card
+   Form card — white surface, soft shadow
    ============================================================ */
 .md-form-card {
     width: 100%;
-    background: var(--md-bg);
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 24px 24px 32px;
+    max-width: var(--md-form-w);
+    background: var(--md-surface);
+    border: 1px solid var(--md-border);
+    border-radius: var(--md-r-lg);
+    box-shadow: var(--md-shadow-card);
+    overflow: hidden;
     position: relative;
 }
 
-@media (min-width: 1024px) {
-    .md-form-card {
-        padding: 48px 64px 48px;
-        overflow-y: auto;
-    }
-}
-
-.md-form-header {
-    width: 100%;
-    max-width: var(--md-form-w);
-    margin: 0 auto;
-    padding: 16px 0 0;
-}
-
-.md-form-header h1#kc-page-title {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: var(--md-ink);
-}
-
-.md-form-header .subtitle {
-    margin: 6px 0 0;
-    color: var(--md-ink-muted);
-    font-size: 0.875rem;
-    line-height: 1.45;
-}
-
-.md-form-header .subtitle .required {
-    color: var(--md-error);
-    margin-right: 4px;
-}
-
 /* ============================================================
-   Locale selector — top-right corner of form area
+   Locale — top-right of the card
    ============================================================ */
 .md-locale-main {
     position: absolute;
-    top: 20px;
-    right: 24px;
+    top: 16px;
+    right: 16px;
     z-index: 5;
-}
-
-@media (min-width: 1024px) {
-    .md-locale-main {
-        top: 28px;
-        right: 36px;
-    }
 }
 
 .md-locale-dropdown {
@@ -282,39 +186,36 @@ html.md-html body,
 
 .md-locale-dropdown > button {
     background: transparent;
-    border: 1px solid var(--md-border);
-    border-radius: var(--md-r-pill);
+    border: 0;
     color: var(--md-ink-muted);
     font-family: inherit;
     font-size: 0.8125rem;
     font-weight: 500;
-    padding: 5px 12px;
+    padding: 6px 10px;
     cursor: pointer;
+    border-radius: var(--md-r-sm);
     transition:
         background 120ms ease,
-        border-color 120ms ease,
         color 120ms ease;
-    letter-spacing: 0;
 }
 
 .md-locale-dropdown > button:hover {
-    background: var(--md-bg-soft);
-    border-color: var(--md-border-strong);
+    background: var(--md-bg);
     color: var(--md-ink);
 }
 
 .md-locale-list {
     position: absolute;
     right: 0;
-    top: calc(100% + 6px);
+    top: calc(100% + 4px);
     margin: 0;
     padding: 4px;
     list-style: none;
-    min-width: 160px;
+    min-width: 140px;
     background: var(--md-surface);
     border: 1px solid var(--md-border);
     border-radius: var(--md-r-md);
-    box-shadow: var(--md-shadow-md);
+    box-shadow: var(--md-shadow-card);
     display: none;
     z-index: 50;
 }
@@ -339,21 +240,47 @@ html.md-html body,
 }
 
 .md-locale-item:hover {
-    background: var(--md-bg-soft);
+    background: var(--md-bg);
     text-decoration: none;
 }
 
 /* ============================================================
-   Form body wrapper
+   Form header (title)
    ============================================================ */
-.md-content-wrapper {
-    width: 100%;
-    max-width: var(--md-form-w);
-    margin: 0 auto;
-    padding: 20px 0 24px;
+.md-form-header {
+    padding: 36px 36px 8px;
+    text-align: left;
 }
 
-/* Default keycloakify emits a <div class="col-md-10"> which breaks column layout. */
+.md-form-header h1#kc-page-title {
+    margin: 0;
+    padding-right: 64px;
+    font-size: 1.4375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--md-ink);
+}
+
+.md-form-header .subtitle {
+    margin: 8px 0 0;
+    color: var(--md-ink-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.md-form-header .subtitle .required {
+    color: var(--md-error);
+    margin-right: 4px;
+}
+
+/* ============================================================
+   Form body
+   ============================================================ */
+.md-content-wrapper {
+    padding: 16px 36px 36px;
+}
+
 .md-content-wrapper .col-md-10,
 .md-content-wrapper [class*="col-"] {
     width: auto;
@@ -362,7 +289,7 @@ html.md-html body,
 }
 
 #kc-username {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
@@ -372,7 +299,6 @@ html.md-html body,
     border: 1px solid var(--md-info-border);
     border-radius: var(--md-r-md);
     font-size: 0.875rem;
-    color: var(--md-ink);
 }
 
 #kc-attempted-username {
@@ -386,7 +312,7 @@ html.md-html body,
 .md-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
 .md-form-group {
@@ -408,7 +334,6 @@ html.md-html body,
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--md-ink);
-    letter-spacing: 0.005em;
 }
 
 /* ============================================================
@@ -470,6 +395,7 @@ html.md-html body,
 .md-input-error {
     font-size: 0.8125rem;
     color: var(--md-error);
+    line-height: 1.4;
 }
 
 .md-form-group-error .md-input {
@@ -527,18 +453,17 @@ textarea.md-textarea {
     align-items: center;
     justify-content: center;
     padding: 0 14px;
-    background: var(--md-bg-soft);
+    background: var(--md-bg);
     border: 1px solid var(--md-border);
     border-left: 0;
     border-radius: 0 var(--md-r-md) var(--md-r-md) 0;
     color: var(--md-ink-muted);
     cursor: pointer;
-    transition: color 120ms ease, background 120ms ease;
 }
 
 .md-pw-toggle:hover {
     color: var(--md-ink);
-    background: var(--md-border);
+    background: #f0f0f0;
 }
 
 .md-pw-icon-show,
@@ -601,13 +526,7 @@ textarea.md-textarea {
     gap: 8px;
 }
 
-.md-form-options {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
+.md-form-options,
 .md-form-options-wrapper {
     display: flex;
     align-items: center;
@@ -635,7 +554,7 @@ textarea.md-textarea {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 8px;
+    margin-top: 6px;
 }
 
 .md-btn {
@@ -648,9 +567,9 @@ textarea.md-textarea {
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.2;
-    color: var(--md-ink-on-dark);
-    background: var(--md-accent);
-    border: 1px solid var(--md-accent);
+    color: var(--md-ink-inverse);
+    background: var(--md-ink);
+    border: 1px solid var(--md-ink);
     border-radius: var(--md-r-md);
     cursor: pointer;
     transition:
@@ -664,8 +583,8 @@ textarea.md-textarea {
 
 .md-btn:hover,
 .md-btn:focus-visible {
-    background: var(--md-accent-soft);
-    border-color: var(--md-accent-soft);
+    background: var(--md-ink-soft);
+    border-color: var(--md-ink-soft);
     box-shadow: var(--md-focus-ring);
     outline: none;
 }
@@ -686,27 +605,25 @@ textarea.md-textarea {
 }
 
 .md-btn-large {
-    min-height: 52px;
-    font-size: 1rem;
-    padding: 14px 22px;
+    min-height: 50px;
+    font-size: 0.9375rem;
 }
 
 .md-btn-primary {
-    background: var(--md-accent);
-    border-color: var(--md-accent);
-    color: var(--md-ink-on-dark);
+    background: var(--md-ink);
+    border-color: var(--md-ink);
+    color: var(--md-ink-inverse);
 }
 
 .md-btn-secondary {
     background: var(--md-surface);
-    border-color: var(--md-border);
+    border-color: var(--md-border-strong);
     color: var(--md-ink);
 }
 
-.md-btn-secondary:hover,
-.md-btn-secondary:focus-visible {
-    background: var(--md-bg-soft);
-    border-color: var(--md-border-strong);
+.md-btn-secondary:hover {
+    background: var(--md-bg);
+    border-color: var(--md-ink);
     color: var(--md-ink);
     box-shadow: none;
 }
@@ -718,7 +635,7 @@ textarea.md-textarea {
 }
 
 .md-btn-default:hover {
-    background: var(--md-bg-soft);
+    background: var(--md-bg);
     color: var(--md-ink);
     border-color: transparent;
     box-shadow: none;
@@ -769,14 +686,13 @@ textarea.md-textarea {
 }
 
 /* ============================================================
-   Sign-up / info strip
+   Sign-up strip
    ============================================================ */
 .md-signup {
-    width: 100%;
-    max-width: var(--md-form-w);
-    margin: 8px auto 0;
-    padding: 18px 0 0;
+    margin: 0;
+    padding: 18px 36px;
     border-top: 1px solid var(--md-border);
+    background: var(--md-bg);
     font-size: 0.875rem;
     color: var(--md-ink-muted);
     text-align: center;
@@ -804,8 +720,8 @@ textarea.md-textarea {
    Social providers
    ============================================================ */
 .md-social-section {
-    margin-top: 20px;
-    padding-top: 20px;
+    margin-top: 18px;
+    padding-top: 18px;
     border-top: 1px solid var(--md-border);
 }
 
@@ -848,7 +764,7 @@ textarea.md-textarea {
 }
 
 .md-social-link:hover {
-    background: var(--md-bg-soft);
+    background: var(--md-bg);
     border-color: var(--md-border-strong);
     color: var(--md-ink);
     text-decoration: none;
@@ -862,7 +778,7 @@ textarea.md-textarea {
 }
 
 /* ============================================================
-   Authenticator list (webauthn / OTP)
+   Authenticator list
    ============================================================ */
 .md-auth-list {
     list-style: none;
@@ -884,27 +800,18 @@ textarea.md-textarea {
 }
 
 /* ============================================================
-   Footer under the form — minimal copyright
+   Footer — subtle text below the card
    ============================================================ */
-.md-content::after {
-    content: "© mandacode";
+.md-login > .md-form-card + .md-info-area,
+.md-login::after {
+    content: "";
     display: block;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--md-ink-subtle);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-top: 32px;
-    padding-top: 20px;
-    border-top: 1px solid var(--md-border);
-    width: 100%;
-    max-width: var(--md-form-w);
-    margin-left: auto;
-    margin-right: auto;
 }
 
+/* Bottom helper area — empty for now, kept for future */
+
 /* ============================================================
-   Accessibility
+   A11y
    ============================================================ */
 .md-sr-only {
     position: absolute;
@@ -928,23 +835,26 @@ textarea.md-textarea {
 }
 
 /* ============================================================
-   Mobile refinements
+   Mobile — slightly tighter spacing
    ============================================================ */
-@media (max-width: 1023px) {
-    .md-header {
-        padding: 22px 20px 16px;
-    }
-
+@media (max-width: 480px) {
     .md-form-card {
-        padding: 16px 20px 32px;
+        border-radius: var(--md-r-md);
     }
 
-    .md-locale-main {
-        top: 14px;
-        right: 16px;
+    .md-form-header {
+        padding: 28px 24px 8px;
     }
 
     .md-form-header h1#kc-page-title {
-        font-size: 1.375rem;
+        padding-right: 56px;
+    }
+
+    .md-content-wrapper {
+        padding: 12px 24px 28px;
+    }
+
+    .md-signup {
+        padding: 14px 24px;
     }
 }
