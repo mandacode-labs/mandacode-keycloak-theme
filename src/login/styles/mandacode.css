@@ -52,7 +52,8 @@
 
     /* Layout */
     --md-control-h: 46px;
-    --md-form-w: 420px;
+    --md-form-w: 460px;
+    --md-card-px: 64px;
 
     /* Brand asset URLs */
     --md-logo-full: url("img/mandacode-logo-full.webp");
@@ -167,14 +168,16 @@ html.md-html body,
     box-shadow: var(--md-shadow-card);
     overflow: hidden;
     position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 /* ============================================================
-   Locale — top-right of the card
+   Locale — sits at the very top-right of the card
    ============================================================ */
 .md-locale-main {
     position: absolute;
-    top: 16px;
+    top: 12px;
     right: 16px;
     z-index: 5;
 }
@@ -245,16 +248,16 @@ html.md-html body,
 }
 
 /* ============================================================
-   Form header (title)
+   Form header (title) — full card content width so it aligns with
+   the form fields below.
    ============================================================ */
 .md-form-header {
-    padding: 36px 36px 8px;
+    padding: 36px var(--md-card-px) 8px;
     text-align: left;
 }
 
 .md-form-header h1#kc-page-title {
     margin: 0;
-    padding-right: 64px;
     font-size: 1.4375rem;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -278,7 +281,9 @@ html.md-html body,
    Form body
    ============================================================ */
 .md-content-wrapper {
-    padding: 16px 36px 36px;
+    padding: 16px var(--md-card-px) 32px;
+    display: flex;
+    flex-direction: column;
 }
 
 .md-content-wrapper .col-md-10,
@@ -313,6 +318,9 @@ html.md-html body,
     display: flex;
     flex-direction: column;
     gap: 14px;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
 }
 
 .md-form-group {
@@ -350,7 +358,7 @@ html.md-html body,
 .md-textarea {
     width: 100%;
     min-height: var(--md-control-h);
-    padding: 10px 14px;
+    padding: 11px 16px;
     font-family: inherit;
     font-size: 0.9375rem;
     color: var(--md-ink);
@@ -686,16 +694,17 @@ textarea.md-textarea {
 }
 
 /* ============================================================
-   Sign-up strip
+   Sign-up strip — matches form content horizontally
    ============================================================ */
 .md-signup {
     margin: 0;
-    padding: 18px 36px;
+    padding: 20px var(--md-card-px);
     border-top: 1px solid var(--md-border);
     background: var(--md-bg);
     font-size: 0.875rem;
     color: var(--md-ink-muted);
     text-align: center;
+    max-width: 100%;
 }
 
 .md-signup a {
@@ -842,19 +851,11 @@ textarea.md-textarea {
         border-radius: var(--md-r-md);
     }
 
-    .md-form-header {
-        padding: 28px 24px 8px;
-    }
-
-    .md-form-header h1#kc-page-title {
-        padding-right: 56px;
-    }
-
-    .md-content-wrapper {
-        padding: 12px 24px 28px;
-    }
-
+    .md-form-header,
+    .md-content-wrapper,
     .md-signup {
-        padding: 14px 24px;
+        padding-left: 24px;
+        padding-right: 24px;
+        max-width: none;
     }
 }
