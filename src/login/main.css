@@ -4,44 +4,100 @@
    ============================================================ */
 
 :root {
-    --md-bg: #f7f7f5;
-    --md-logo-full: url("./img/mandacode-logo-full.webp");
+  --md-bg: linear-gradient(135deg, #f5f7fa 0%, #cccccc 100%);
+  --md-logo-full: url("./img/mandacode-logo-full.webp");
 }
 
 html,
 body {
-    background: var(--md-bg);
+  background: var(--md-bg);
 }
 
 /* Override keycloakify's default dark polygon background */
 .login-pf {
-    background: var(--md-bg);
+  background: var(--md-bg);
 }
 
 .login-pf body {
-    background: var(--md-bg);
+  background: var(--md-bg);
 }
 
 /* Replace the realm-name header with mandacode wordmark */
 .kcHeaderWrapperClass {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    min-width: 180px;
-    background-image: var(--md-logo-full);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    font-size: 0 !important;
-    line-height: 0 !important;
-    color: transparent !important;
-    text-indent: -9999px;
-    overflow: hidden;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 180px;
+  background-image: var(--md-logo-full);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  text-indent: -9999px;
+  overflow: hidden;
 }
 
-.kcHeaderWrapperClass > * {
-    font-size: 0 !important;
-    line-height: 0 !important;
-    color: transparent !important;
+.kcLabelClass {
+  font-size: 12px;
+  color: #333;
+}
+
+.kcHeaderWrapperClass>* {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+}
+
+.kcFormCardClass {
+  border-radius: 12px;
+  border-color: transparent;
+  overflow: hidden;
+}
+
+.kcButtonClass {
+  width: 100%;
+  border-radius: 25px;
+}
+
+.kcButtonPrimaryClass {
+  font-size: 16px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(45deg, #101010, #4a4a4a);
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  width: 100%;
+}
+
+.kcButtonPrimaryClass:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+.kcButtonPrimaryClass:disabled {
+  background: linear-gradient(45deg, #aaa, #ccc);
+  color: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.6;
+}
+
+.kcButtonPrimaryClass:disabled:hover,
+.kcButtonPrimaryClass:disabled:active {
+  transform: none;
+  box-shadow: none;
+}
+
+form.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
 }
