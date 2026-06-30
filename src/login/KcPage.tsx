@@ -11,7 +11,6 @@ const UserProfileFormFields = lazy(
 );
 
 const doMakeUserConfirmPassword = true;
-const doUseDefaultCss = false;
 
 export default function KcPage(props: { kcContext: KcContext }) {
     const { kcContext } = props;
@@ -29,7 +28,7 @@ export default function KcPage(props: { kcContext: KcContext }) {
                                 i18n={i18n}
                                 classes={classes}
                                 Template={Template}
-                                doUseDefaultCss={doUseDefaultCss}
+                                doUseDefaultCss={true}
                                 UserProfileFormFields={UserProfileFormFields}
                                 doMakeUserConfirmPassword={doMakeUserConfirmPassword}
                             />
